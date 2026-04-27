@@ -57,39 +57,30 @@ AutoDrift/
 
 ---
 
-## Setup
+## Setup & Data Preparation
 
-```bash
-pip install -r requirements.txt
-```
+1. **Install Dependencies**
+   ```bash
+   pip install -r ../requirements.txt
+   ```
 
-**Python 3.8+** required. Key dependencies: `river`, `scikit-learn`, `streamlit`, `pandas`, `numpy`, `matplotlib`, `joblib`.
+2. **Acquire CIC-IDS-2017 Data**
+   - Download the `Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv` file (or the full zip) from the [Official CIC website](https://www.unb.ca/cic/datasets/ids-2017.html) or [Kaggle](https://www.kaggle.com/datasets/cicdataset/cicids2017).
+   - Place the CSV in `AutoDrift/data/cicids2017/`.
 
----
+3. **Generate Artifacts**
+   ```bash
+   python rebuild_artifacts.py
+   ```
+   This script will:
+   - Load raw data.
+   - Preprocess and save `processed_*.csv` streams (ignored by Git).
+   - Train baseline models and save `best_model_*.pkl` (ignored by Git).
 
-## Quick Start
-
-### 1. Generate Artifacts
-```bash
-cd AutoDrift
-python rebuild_artifacts.py
-```
-Or run notebooks in order:
-```bash
-python notebooks/1-Preprocessing.py
-python notebooks/2-Static_Baseline.py
-```
-
-### 2. Launch Dashboard
-```bash
-streamlit run app.py
-```
-
-### 3. Run Full Pipeline
-```bash
-python notebooks/4-Adaptive_Retraining.py
-python notebooks/5-Cross_Domain_Validation.py
-```
+4. **Launch Dashboard**
+   ```bash
+   streamlit run app.py
+   ```
 
 ---
 
@@ -100,25 +91,6 @@ python notebooks/5-Cross_Domain_Validation.py
 | **📡 Live Monitor** | Real-time streaming accuracy chart, drift markers, prediction badges, event log |
 | **📊 Detector Comparison** | DSS table, per-detector accuracy trajectories, drift count bar chart |
 | **🗂️ Model Versions** | Checkpoint table, accuracy bar chart, drift timeline, retrain log |
-
----
-
-## Drift Detectors
-
-| Detector | Type | Strengths |
-|----------|------|-----------|
-| **OASW** | Custom sliding window | Tuned for network data; dual warning + drift thresholds |
-| **ADWIN** | Adaptive windowing | Fast response; statistical guarantees |
-| **DDM (KSWIN)** | KS-test windowing | Non-parametric; robust to non-Gaussian streams |
-
----
-
-## Datasets
-
-| Dataset | Domain | Drift Type |
-|---------|--------|------------|
-| **CIC-IDS-2017** | Network intrusion | Covariate (evolving attacks) |
-| **INSECTS** | Insect sensor streams | Abrupt, Gradual, Incremental |
 
 ---
 

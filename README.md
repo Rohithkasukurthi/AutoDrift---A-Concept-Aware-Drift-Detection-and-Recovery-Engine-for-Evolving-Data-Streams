@@ -7,18 +7,25 @@
 
 ---
 
-## Project
+## Quick Start
 
-The complete implementation lives in the **`AutoDrift/`** directory:
+1. **Clone & Install**
+   ```bash
+   git clone https://github.com/Rohithkasukurthi/AutoDrift---A-Concept-Aware-Drift-Detection-and-Recovery-Engine-for-Evolving-Data-Streams.git
+   cd AutoDrift---A-Concept-Aware-Drift-Detection-and-Recovery-Engine-for-Evolving-Data-Streams
+   pip install -r requirements.txt
+   ```
 
-```bash
-cd AutoDrift
-pip install -r ../requirements.txt
-python rebuild_artifacts.py
-streamlit run app.py
-```
+2. **Data Setup**
+   - **INSECTS**: Automatically downloaded via `river` library.
+   - **CIC-IDS-2017**: Download the dataset from [Kaggle](https://www.kaggle.com/datasets/cicdataset/cicids2017) and place the `Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv` file into `AutoDrift/data/cicids2017/`.
 
-See [AutoDrift/README.md](AutoDrift/README.md) for full documentation.
+3. **Initialize & Run**
+   ```bash
+   cd AutoDrift
+   python rebuild_artifacts.py
+   streamlit run app.py
+   ```
 
 ---
 
@@ -33,15 +40,6 @@ See [AutoDrift/README.md](AutoDrift/README.md) for full documentation.
 | **Drift Severity Score** | Custom DSS metric: `0.6×frequency + 0.4×earliness` |
 | **Two Domains** | CIC-IDS-2017 (network) + INSECTS (sensor streams) |
 | **Live Dashboard** | 3-tab Streamlit app with domain selector |
-
----
-
-## Datasets
-
-| Dataset | Domain | Drift Type |
-|---|---|---|
-| **CIC-IDS-2017** | Network intrusion | Covariate (attack evolution) |
-| **INSECTS** | Insect sensor streams | Abrupt, Gradual, Incremental |
 
 ---
 
